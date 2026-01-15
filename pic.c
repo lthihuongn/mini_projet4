@@ -60,16 +60,16 @@ void draw_line(picture* pic, int x1, int y1, int x2, int y2, color c) {
     }
 }
 
-void draw_cat_image(picture* pic, const char* filename, color c){
+void draw_image(picture* pic, const char* filename, color c){
     FILE* f = fopen(filename, "r");
     if (!f) {
         perror("Erreur ouverture fichier");
         return;
     }
 
-    int x1, y1, x2, y2;
-    while (fscanf(f, "%d %d %d %d", &x1, &y1, &x2, &y2) == 4) {
-        draw_line(pic, x1, y1, x2, y2, c);
+    double x1, y1, x2, y2; // valeurs de .txt sont des flottants
+    while (fscanf(f, "%lf %lf %lf %lf", &x1, &y1, &x2, &y2) == 4) {
+        draw_line(pic, (int)x1, (int)y1, (int)x2, (int)y2, c);
     }
 
     fclose(f);
