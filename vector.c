@@ -43,3 +43,66 @@ void draw_vector(vector* head, picture* pic, color c){
         current = current->next;
     }
 }
+
+//multiplie l’échelle de la figure par scale. Cette mise à l’échelle se fera sans considération de point de référence. On peut donc se contenter de multiplier chaque coordonnée de chaque segment par scale.
+void scale_vector(vector* head, double scale) {
+    vector* current = head;
+    while (current != NULL) {
+        current->x1 *= scale;
+        current->y1 *= scale;
+        current->x2 *= scale;
+        current->y2 *= scale;
+        current = current->next;
+    }
+}
+
+void shift_vector(vector* head, double x, double y){
+    vector* current = head;
+    while (current != NULL) {
+        current->x1 += x;
+        current->y1 += y;
+        current->x2 += x;
+        current->y2 += y;
+        current = current->next;
+    }
+}
+
+void flip_vector(vector* head){
+    vector* current = head;
+    while (current != NULL) {
+        current->x1 = -current->x1;
+        current->x2 = -current->x2;
+        current = current->next;
+    }
+}
+
+vector* duplicate_vector(vector* head){
+    if (head == NULL) {
+        return NULL;
+    }
+
+    vector* new_head = create_vector(head->x1, head->y1, head->x2, head->y2, NULL);
+    vector* current_old = head->next;
+    vector* current_new = new_head;
+
+    while (current_old != NULL) {
+        vector* new_vector = create_vector(current_old->x1, current_old->y1, current_old->x2, current_old->y2, NULL);
+        current_new->next = new_vector;
+        current_new = current_new->next;
+        current_old = current_old->next;
+    }
+
+    return new_head;
+}
+
+void free_vector(vector* head){
+    vector* current = head;
+    vector* next;
+    while (current != NULL) {
+        next = current->next;
+        free(current);
+        current = next;
+    }
+}
+
+    
