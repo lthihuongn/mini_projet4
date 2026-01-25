@@ -1,4 +1,5 @@
 #include "pic.h"
+#include <string.h>
 
 picture new_pic(int width, int height) {
     picture pic;
@@ -13,22 +14,26 @@ picture new_pic(int width, int height) {
 }
 
 void save_pic(picture* pic, const char* filename) {
-    FILE *f = fopen(filename, "wb"); //ouverture en mode binaire
-        if (!f) {
-            perror("Erreur ouverture fichier");
-            return;
-        }
+    
+    // chemin ./images
+    char fullpath[512];
+    snprintf(fullpath, sizeof(fullpath), "images/%s", filename);
+    
+    FILE *f = fopen(fullpath, "wb");
+    if (!f) {
+        perror("Erreur ouverture fichier");
+        return;
+    }
 
-        //en-tete PPM
-        fprintf(f, "P6\n%d %d\n255\n", pic->width, pic->height);
+    // en-tete PPM
+    fprintf(f, "P6\n%d %d\n255\n", pic->width, pic->height);
 
-        //pixels en binaire - ligne par ligne
-        for (int i = 0; i < pic->height; i++) {
-            fwrite(pic->pixels[i], sizeof(color), pic->width, f);
-        }
+    // Pixels en binaire
+    for (int i = 0; i < pic->height; i++) {
+        fwrite(pic->pixels[i], sizeof(color), pic->width, f);
+    }
 
-        fclose(f);
-
+    fclose(f);
 }
 
 void set_pixel(picture* pic, int x, int y, color c) {
@@ -54,8 +59,8 @@ void draw_line(picture* pic, int x1, int y1, int x2, int y2, color c) {
     
     //tracer  n pixels
     for (int i = 0; i < n; i++) {
-        int x = x1 + (x2 - x1) * i / (n - 1);
-        int y = y1 + (y2 - y1) * i / (n - 1);
+        int x = (n == 1) ? x1 : x1 + (x2 - x1) * i / (n - 1);
+        int y = (n == 1) ? y1 : y1 + (y2 - y1) * i / (n - 1);
         set_pixel(pic, x, y, c);
     }
 }
